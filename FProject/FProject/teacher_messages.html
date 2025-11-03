@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f0f2f5;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 22px;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      margin: 5px 0;
+      border-radius: 8px;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 250px;
+      padding: 40px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .header .logout-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .header .logout-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Messages Card */
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .message {
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .message:last-child {
+      border-bottom: none;
+    }
+
+    .message .info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .message .info span {
+      margin: 2px 0;
+      color: #555;
+    }
+
+    .message .actions button {
+      background: #667eea;
+      border: none;
+      color: white;
+      padding: 6px 12px;
+      margin-left: 5px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .message .actions button:hover {
+      background: #764ba2;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>Teacher Panel</h2>
+    <a href="tdashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="assign_project.html"><i class="fas fa-book"></i> Assign Project</a>
+    <a href="view_students.html"><i class="fas fa-user-graduate"></i> View Students</a>
+    <a href="teacher_messages.html"><i class="fas fa-envelope"></i> Messages</a>
+    <a href="tprofile.html"><i class="fas fa-user"></i> Profile</a>
+    <a href="teachers_resources.html"><i class="fas fa-sign-out-alt"></i> Resourses</a>
+    <a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+
+  <div class="main-content">
+    <div class="header">
+      <h1>Messages</h1>
+      <button class="logout-btn" onclick="window.location.href='login.html'">Logout</button>
+    </div>
+
+    <div class="card">
+      <div class="message">
+        <div class="info">
+          <strong>John Doe</strong>
+          <span>john@example.com</span>
+          <span>Hi, can you check my project submission?</span>
+        </div>
+        <div class="actions">
+          <button>Reply</button>
+          <button>Mark Read</button>
+        </div>
+      </div>
+
+      <div class="message">
+        <div class="info">
+          <strong>Jane Smith</strong>
+          <span>jane@example.com</span>
+          <span>I need help with the project group.</span>
+        </div>
+        <div class="actions">
+          <button>Reply</button>
+          <button>Mark Read</button>
+        </div>
+      </div>
+
+      <div class="message">
+        <div class="info">
+          <strong>Mike Johnson</strong>
+          <span>mike@example.com</span>
+          <span>Project deadline extension request.</span>
+        </div>
+        <div class="actions">
+          <button>Reply</button>
+          <button>Mark Read</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

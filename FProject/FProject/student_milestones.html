@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Milestones</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f0f2f5;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 22px;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      padding: 12px 15px;
+      margin: 5px 0;
+      border-radius: 8px;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 240px;
+      padding: 40px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #333;
+    }
+
+    .header .logout-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Milestone Cards */
+    .milestones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .milestone-card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .milestone-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .milestone-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .milestone-header h3 {
+      font-size: 18px;
+      margin: 0;
+      color: #333;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+    }
+
+    .completed { background-color: #28a745; }
+    .pending { background-color: #ffc107; color: #333; }
+    .overdue { background-color: #dc3545; }
+
+    .milestone-body p {
+      font-size: 14px;
+      color: #555;
+      margin: 8px 0;
+    }
+
+    .stars {
+      color: #f1c40f;
+    }
+
+    .due-date {
+      font-size: 12px;
+      color: #888;
+    }
+
+    .project-name {
+      font-weight: 600;
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="student_dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="student_projects.html"><i class="fas fa-book"></i> My Projects</a>
+    <a href="student_assignments.html"><i class="fas fa-tasks"></i> Assignments</a>
+    <a href="student_milestones.html"><i class="fas fa-flag"></i> Milestones</a>
+    <a href="student_report.html"><i class="fas fa-file-alt"></i> Progress Report</a>
+    <a href="student_resources.html"><i class="fas fa-folder-open"></i> Resources</a>
+    <a href="student_settings.html"><i class="fas fa-cog"></i> Settings</a>
+    <a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <h1>My Milestones</h1>
+      <button class="logout-btn" onclick="window.location.href='login.html'">Logout</button>
+    </div>
+
+    <div class="milestones-grid">
+      <div class="milestone-card">
+        <div class="milestone-header">
+          <h3>Design Document</h3>
+          <span class="badge completed">Completed</span>
+        </div>
+        <div class="milestone-body">
+          <p>Project: <span class="project-name">AI Chatbot</span></p>
+          <p class="due-date">Due: 2025-09-28</p>
+          <p>Rating: <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span></p>
+        </div>
+      </div>
+
+      <div class="milestone-card">
+        <div class="milestone-header">
+          <h3>Prototype</h3>
+          <span class="badge pending">Pending</span>
+        </div>
+        <div class="milestone-body">
+          <p>Project: <span class="project-name">Web Portal</span></p>
+          <p class="due-date">Due: 2025-10-05</p>
+          <p>Rating: <span class="stars"><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span></p>
+        </div>
+      </div>
+
+      <div class="milestone-card">
+        <div class="milestone-header">
+          <h3>Data Analysis Report</h3>
+          <span class="badge overdue">Overdue</span>
+        </div>
+        <div class="milestone-body">
+          <p>Project: <span class="project-name">Data Analysis</span></p>
+          <p class="due-date">Due: 2025-10-08</p>
+          <p>Rating: <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span></p>
+        </div>
+      </div>
+
+      <div class="milestone-card">
+        <div class="milestone-header">
+          <h3>App Testing</h3>
+          <span class="badge pending">Pending</span>
+        </div>
+        <div class="milestone-body">
+          <p>Project: <span class="project-name">Mobile App</span></p>
+          <p class="due-date">Due: 2025-10-15</p>
+          <p>Rating: <span class="stars"><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

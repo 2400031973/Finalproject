@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher - Group Projects</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { margin:0; font-family:'Poppins', sans-serif; background:#f4f6f8; color:#111827; }
+
+    /* Sidebar */
+    .sidebar {
+      width:240px; height:100vh; position:fixed; top:0; left:0;
+      background:#1f2937; color:white; display:flex; flex-direction:column; padding:20px;
+    }
+    .sidebar a { color:white; text-decoration:none; padding:12px 15px; margin:5px 0; border-radius:8px; display:block; transition:0.3s; }
+    .sidebar a:hover { background:#374151; }
+
+    /* Main Content */
+    .main-content { margin-left:240px; padding:40px; }
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+    .header h1 { margin:0; font-size:28px; color:#111827; }
+    .logout-btn { padding:10px 20px; border:none; border-radius:8px; background:#fbbf24; color:#111827; font-weight:600; cursor:pointer; transition:0.2s; }
+    .logout-btn:hover { opacity:0.9; }
+
+    /* Groups Table */
+    table { width:100%; border-collapse:collapse; margin-top:20px; background:white; border-radius:10px; overflow:hidden; box-shadow:0 10px 25px rgba(0,0,0,0.08); }
+    th, td { padding:12px; border-bottom:1px solid #e5e7eb; text-align:left; }
+    th { background:#fbbf24; color:#111827; }
+    tr:last-child td { border-bottom:none; }
+
+    /* Status badges */
+    .status-completed { color:green; font-weight:600; }
+    .status-pending { color:orange; font-weight:600; }
+    .status-overdue { color:red; font-weight:600; }
+
+    /* Progress bar */
+    .progress-container { background:#e5e7eb; border-radius:8px; overflow:hidden; height:15px; width:150px; }
+    .progress-bar { height:100%; background:#fbbf24; width:0%; text-align:center; color:white; font-size:12px; line-height:15px; }
+
+    /* Grade input */
+    .grade-input { width:60px; padding:4px; border-radius:4px; border:1px solid #ccc; }
+
+    /* Assign button */
+    .assign-btn { padding:6px 12px; border:none; border-radius:6px; background:#fbbf24; color:#111827; cursor:pointer; font-weight:600; }
+    .assign-btn:hover { opacity:0.9; }
+
+    /* Modal Styles */
+    .modal { display:none; position:fixed; z-index:999; left:0; top:0; width:100%; height:100%; overflow:auto; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; }
+    .modal-content { background:white; padding:30px; border-radius:15px; width:400px; max-width:90%; position:relative; box-shadow:0 10px 25px rgba(0,0,0,0.15); }
+    .modal-content h2 { margin-top:0; color:#fbbf24; }
+    .modal-content label { display:block; margin:10px 0 5px; font-weight:600; }
+    .modal-content input, .modal-content select, .modal-content textarea { width:100%; padding:8px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc; outline:none; }
+    .modal-content button { padding:10px 20px; border:none; border-radius:8px; background:#fbbf24; color:#111827; font-weight:600; cursor:pointer; }
+    .modal-close { position:absolute; top:10px; right:15px; font-size:20px; cursor:pointer; color:#111827; }
+
+    @media(max-width:768px){ .main-content{ margin-left:20px; padding:20px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+     <a href="tdashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="tcheckgrp.html"><i class="fas fa-book"></i> View groups</a>
+    <a href="teachers_resources.html"><i class="fas fa-sign-out-alt"></i> Resourses</a>
+     <a href="assign_project.html"><i class="fas fa-home"></i> Assign project</a>
+    <a href="view_students.html"><i class="fas fa-user-graduate"></i> View Students</a>
+    <a href="teacher_messages.html"><i class="fas fa-envelope"></i> Messages</a>
+    <a href="tprofile.html"><i class="fas fa-user"></i> Profile</a>
+    <a href="corrections.html"><i class="fas fa-sign-out-alt"></i> Correction</a>
+    <a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <h1>Group Projects</h1>
+      <button class="logout-btn" onclick="window.location.href='login.html'">Logout</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Group Name</th>
+          <th>Members</th>
+          <th>Status</th>
+          <th>Progress</th>
+          <th>Grade</th>
+          <th>Assign/Update Task</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Group 1</td>
+          <td>John, Jane</td>
+          <td class="status-completed">Completed</td>
+          <td><div class="progress-container"><div class="progress-bar" style="width:100%">100%</div></div></td>
+          <td><input type="text" class="grade-input" placeholder="A+"></td>
+          <td><button class="assign-btn" onclick="openModal('Group 1')">Assign</button></td>
+        </tr>
+        <tr>
+          <td>Group 2</td>
+          <td>Michael, Emily</td>
+          <td class="status-pending">In Progress</td>
+          <td><div class="progress-container"><div class="progress-bar" style="width:60%">60%</div></div></td>
+          <td><input type="text" class="grade-input" placeholder="-"></td>
+          <td><button class="assign-btn" onclick="openModal('Group 2')">Assign</button></td>
+        </tr>
+        <tr>
+          <td>Group 3</td>
+          <td>David, Sara</td>
+          <td class="status-overdue">Overdue</td>
+          <td><div class="progress-container"><div class="progress-bar" style="width:30%">30%</div></div></td>
+          <td><input type="text" class="grade-input" placeholder="-"></td>
+          <td><button class="assign-btn" onclick="openModal('Group 3')">Assign</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="assignModal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">Assign Project</h2>
+      <label for="taskName">Task Name</label>
+      <input type="text" id="taskName" placeholder="Enter task name">
+      <label for="taskDesc">Task Description</label>
+      <textarea id="taskDesc" rows="4" placeholder="Enter task details"></textarea>
+      <label for="deadline">Deadline</label>
+      <input type="date" id="deadline">
+      <button onclick="assignTask()">Assign Task</button>
+    </div>
+  </div>
+
+  <script>
+    let selectedGroup = '';
+    function openModal(groupName){
+      selectedGroup = groupName;
+      document.getElementById('modalTitle').innerText = `Assign/Update Task - ${groupName}`;
+      document.getElementById('assignModal').style.display = 'flex';
+    }
+    function closeModal(){
+      document.getElementById('assignModal').style.display = 'none';
+      document.getElementById('taskName').value = '';
+      document.getElementById('taskDesc').value = '';
+      document.getElementById('deadline').value = '';
+    }
+    function assignTask(){
+      const taskName = document.getElementById('taskName').value;
+      const taskDesc = document.getElementById('taskDesc').value;
+      const deadline = document.getElementById('deadline').value;
+      if(taskName && taskDesc && deadline){
+        alert(`Task "${taskName}" assigned to ${selectedGroup} successfully!`);
+        closeModal();
+      } else {
+        alert('Please fill all fields before assigning.');
+      }
+    }
+    window.onclick = function(event) {
+      const modal = document.getElementById('assignModal');
+      if(event.target == modal){ closeModal(); }
+    }
+  </script>
+
+</body>
+</html>

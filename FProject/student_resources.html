@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Materials</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* === mytheme styling === */
+    body {
+      margin:0;
+      font-family:'Poppins', sans-serif;
+      background:#f4f6f8;
+      color:#333;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width:240px;
+      height:100vh;
+      position:fixed;
+      top:0;
+      left:0;
+      background:#1f2937;
+      color:white;
+      display:flex;
+      flex-direction:column;
+      padding:20px;
+    }
+    .sidebar h2 {
+      text-align:center;
+      margin-bottom:30px;
+      font-size:22px;
+      color:#fbbf24;
+    }
+    .sidebar a {
+      color:white;
+      text-decoration:none;
+      padding:12px 15px;
+      margin:5px 0;
+      border-radius:8px;
+      display:block;
+      transition:0.3s;
+    }
+    .sidebar a:hover { background:#374151; }
+
+    /* Main Content */
+    .main-content {
+      margin-left:240px;
+      padding:40px;
+    }
+    .header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:30px;
+    }
+    .header h1 {
+      margin:0;
+      font-size:28px;
+      color:#111827;
+    }
+    .logout-btn {
+      padding:10px 20px;
+      border:none;
+      border-radius:8px;
+      background:#fbbf24;
+      color:#111827;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.2s;
+    }
+    .logout-btn:hover { opacity:0.9; }
+
+    /* Resource Cards */
+    .resource-card {
+      background:white;
+      padding:20px;
+      margin-bottom:20px;
+      border-radius:12px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      transition: transform 0.2s;
+    }
+    .resource-card:hover { transform:translateY(-3px); }
+
+    .resource-info h3 {
+      margin:0 0 5px 0;
+      font-size:18px;
+      color:#111827;
+    }
+    .resource-info p {
+      margin:0;
+      font-size:14px;
+      color:#555;
+    }
+
+    .resource-actions a {
+      padding:8px 15px;
+      margin-left:10px;
+      background:#fbbf24;
+      color:#111827;
+      text-decoration:none;
+      border-radius:8px;
+      font-size:14px;
+      font-weight:500;
+      transition:0.2s;
+    }
+    .resource-actions a:hover { opacity:0.9; }
+
+    @media screen and (max-width:768px) {
+      .main-content { margin-left:0; padding:20px; }
+      .resource-card { flex-direction:column; align-items:flex-start; }
+      .resource-actions { margin-top:10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Student Panel</h2>
+    <a href="student_dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+    <a href="studentgroup.html"><i class="fas fa-users"></i> My Group</a>
+    <a href="student_projects.html"><i class="fas fa-book"></i> My Projects</a>
+    <a href="student_assignments.html"><i class="fas fa-tasks"></i> Assignments</a>
+    <a href="student_milestones.html"><i class="fas fa-flag"></i> Milestones</a>
+    <a href="student_report.html"><i class="fas fa-file-alt"></i> Progress Report</a>
+    <a href="student_resources.html"><i class="fas fa-folder-open"></i> Resources</a>
+    <a href="student_settings.html"><i class="fas fa-cog"></i> Settings</a>
+    <a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="header">
+      <h1>Course Materials</h1>
+      <button class="logout-btn" onclick="window.location.href='login.html'">Logout</button>
+    </div>
+
+    <!-- Resource Cards -->
+    <div class="resource-card">
+      <div class="resource-info">
+        <h3>Lecture Notes: HTML & CSS</h3>
+        <p>PDF file covering the basics of web development.</p>
+      </div>
+      <div class="resource-actions">
+        <a href="resources/html_css_notes.pdf" download><i class="fas fa-download"></i> Download</a>
+        <a href="#"><i class="fas fa-eye"></i> View</a>
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-info">
+        <h3>Sample Project Code</h3>
+        <p>ZIP file containing example project code for reference.</p>
+      </div>
+      <div class="resource-actions">
+        <a href="resources/sample_project.zip" download><i class="fas fa-download"></i> Download</a>
+        <a href="#"><i class="fas fa-eye"></i> View</a>
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="resource-info">
+        <h3>Tutorial Video: JavaScript Basics</h3>
+        <p>Video tutorial on JS fundamentals for project work.</p>
+      </div>
+      <div class="resource-actions">
+        <a href="resources/js_basics.mp4" download><i class="fas fa-download"></i> Download</a>
+        <a href="#"><i class="fas fa-eye"></i> View</a>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
